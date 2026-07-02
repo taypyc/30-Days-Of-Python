@@ -44,17 +44,19 @@ We have covered the different Python _error_ types in the previous section. If w
 ```py
 try:
     code in this block if things go well
-except:
+except SomeException as e:
     code in this block run if things go wrong
 ```
+
+> **Note:** Avoid bare `except:` without specifying an exception type. A bare `except:` catches _every_ exception, including `KeyboardInterrupt` and `SystemExit`, which makes debugging harder and can prevent a program from shutting down cleanly. Always catch specific exception types, or at minimum use `except Exception as e:` to avoid silently swallowing errors.
 
 **Example:**
 
 ```py
 try:
     print(10 + '5')
-except:
-    print('Something went wrong')
+except TypeError as e:
+    print(f'Type error: {e}')
 ```
 
 In the example above the second operand is a string. We could change it to float or int to add it with the number to make it work. But without any changes, the second block, _except_, will be executed.
@@ -67,15 +69,15 @@ try:
     year_born = input('Year you were born:')
     age = 2019 - year_born
     print(f'You are {name}. And your age is {age}.')
-except:
-    print('Something went wrong')
+except TypeError as e:
+    print(f'Type error: {e}')
 ```
 
 ```sh
-Something went wrong
+Type error: unsupported operand type(s) for -: 'int' and 'str'
 ```
 
-In the above example, the exception block will run and we do not know exactly the problem. To analyze the problem, we can use the different error types with except.
+In the above example, a `TypeError` is raised because `input()` returns a string, and we cannot subtract a string from an integer. By catching the specific exception and printing it, we can see exactly what went wrong.
 
 In the following example, it will handle the error and will also tell us the kind of error raised.
 
@@ -85,21 +87,21 @@ try:
     year_born = input('Year you were born:')
     age = 2019 - year_born
     print(f'You are {name}. And your age is {age}.')
-except TypeError:
-    print('Type error occured')
-except ValueError:
-    print('Value error occured')
-except ZeroDivisionError:
-    print('zero division error occured')
+except TypeError as e:
+    print(f'Type error: {e}')
+except ValueError as e:
+    print(f'Value error: {e}')
+except ZeroDivisionError as e:
+    print(f'Zero division error: {e}')
 ```
 
 ```sh
 Enter your name:Asabeneh
 Year you born:1920
-Type error occured
+Type error: unsupported operand type(s) for -: 'int' and 'str'
 ```
 
-In the code above the output is going to be _TypeError_.
+In the code above the output is going to be _TypeError_. By binding the exception to a variable with `as e`, we can see the actual error message, which makes debugging much easier.
 Now, let's add an additional block:
 
 ```py
@@ -108,16 +110,16 @@ try:
     year_born = input('Year you born:')
     age = 2019 - int(year_born)
     print(f'You are {name}. And your age is {age}.')
-except TypeError:
-    print('Type error occur')
-except ValueError:
-    print('Value error occur')
-except ZeroDivisionError:
-    print('zero division error occur')
+except TypeError as e:
+    print(f'Type error: {e}')
+except ValueError as e:
+    print(f'Value error: {e}')
+except ZeroDivisionError as e:
+    print(f'Zero division error: {e}')
 else:
     print('I usually run with the try block')
 finally:
-    print('I alway run.')
+    print('I always run.')
 ```
 
 ```sh
@@ -125,7 +127,7 @@ Enter your name:Asabeneh
 Year you born:1920
 You are Asabeneh. And your age is 99.
 I usually run with the try block
-I alway run.
+I always run.
 ```
 
 It is also shorten the above code as follows:
