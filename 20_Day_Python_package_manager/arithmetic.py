@@ -14,10 +14,14 @@ def multiple(a, b):
 
 
 def division(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
     return a / b
 
 
 def remainder(a, b):
+    if b == 0:
+        raise ValueError("Cannot compute remainder with zero divisor")
     return a % b
 
 
