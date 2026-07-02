@@ -1,2 +1,6 @@
-def greet_person(firstname, lastname):
-    return f'{firstname} {lastname}, welcome to 30DaysOfPython Challenge!'
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from shared_utils.greet import greet_person
