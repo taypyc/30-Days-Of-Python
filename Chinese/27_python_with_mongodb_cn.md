@@ -82,7 +82,7 @@ mongodb+srv://asabeneh:<password>@30daysofpython-twxkr.mongodb.net/test?retryWri
 **示例：**
 
 ```sh
-mongodb+srv://asabeneh:123123123@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority
+mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority
 ```
 
 现在，我已经替换了所有内容，密码是123123123，数据库名称是*thirty_days_python*。这只是一个示例，你的密码必须比示例密码更强。

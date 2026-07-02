@@ -100,10 +100,10 @@ Let us replace the password placeholder with the password you used to add a user
 **Example:**
 
 ```sh
-mongodb+srv://asabeneh:123123123@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority
+mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority
 ```
 
-Now, I replaced everything and the password is 123123 and the name of the database is *thirty_days_python*. This is just an example, your password must be stronger than the example password.
+Now, I replaced the password placeholder with my actual password and the name of the database is *thirty_days_python*. **Never hardcode real passwords in your code or share them in documentation. Use environment variables instead (see below).**
 
 Python needs a mongoDB driver to access mongoDB database. We will use _pymongo_ with _dnspython_ to connect our application with mongoDB base . Inside your project directory install pymongo and dnspython.
 
@@ -115,11 +115,19 @@ The "dnspython" module must be installed to use mongodb+srv:// URIs. The dnspyth
 
 ### Connecting Flask application to MongoDB Cluster
 
+**Important:** Store your MongoDB URI in an environment variable instead of hardcoding it. Create a `.env` file (and add it to `.gitignore`) or export it in your shell:
+
+```sh
+export MONGODB_URI='mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
+```
+
 ```py
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
-MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
+import pymongo
+
+MONGODB_URI = os.environ.get('MONGODB_URI')
 client = pymongo.MongoClient(MONGODB_URI)
 print(client.list_database_names())
 
