@@ -1,25 +1,6 @@
-def add_numbers(*args):
-    total = 0
-    for num in args:
-        total += num
-    return total
+import sys
+import os
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-def subtract(a, b):
-    return (a - b)
-
-
-def multiple(a, b):
-    return a * b
-
-
-def division(a, b):
-    return a / b
-
-
-def remainder(a, b):
-    return a % b
-
-
-def power(a, b):
-    return a ** b
+from shared_utils.arithmetics import add_numbers, subtract, multiple, division, remainder, power

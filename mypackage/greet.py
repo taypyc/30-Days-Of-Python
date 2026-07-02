@@ -1,2 +1,1 @@
-def greet_person(firstname, lastname):
-    return f'{firstname} {lastname}, welcome to 30DaysOfPython Challenge!'
+from shared_utils.greet import greet_person
